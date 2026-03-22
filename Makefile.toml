@@ -1,0 +1,15 @@
+[tasks.pre-flight]
+description = "Run all checks locally"
+dependencies = ["format", "lint", "test"]
+
+[tasks.format]
+command = "cargo"
+args = ["fmt", "--check"]
+
+[tasks.lint]
+command = "cargo"
+args = ["clippy", "--", "-D", "warnings"]
+
+[tasks.test]
+command = "cargo"
+args = ["test"]

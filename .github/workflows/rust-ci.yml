@@ -1,0 +1,31 @@
+name: Orbit CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+    CARGO_TERM_COLOR: always
+    
+jobs:
+    build_and_test:
+        runs-on: ubuntu-latest
+        
+        steps:
+            - uses: actions/checkout@v4
+            
+            - name: Set up Rust
+              uses: dtolnay/rust-toolchain@stable
+              with:
+                  components: clippy, rustfmt
+            
+            - name: Install cargo-make
+              uses: davidB/rust-cargo-make@v1
+              
+            - name: Pre-flight
+              run: cargo make pre-flight
+            
+            
+            
